@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+    padding-top: 3%;
+}
+
+/* -------------------- THEME SELECTORS -------------------- */
+.flexrow-container {
+    display: flex;
+    justify-content: space-between;
+    width: 200px;
+    margin: 0 auto;
+}
+
+.theme-selector {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease-in-out;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* .theme-selector:hover {
+    transform: scale(1.12);
+} */
+.theme-selector:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 14px rgba(141, 53, 128, 0.35);
+}
+
+
+.standard-theme {
+    background-image: linear-gradient(100deg, #8b5d8e, #3a0548);
+}
+
+.light-theme {
+    background-image: linear-gradient(100deg, #d4f1ff, #ffffff);
+}
+
+.darker-theme {
+    background-image: linear-gradient(100deg, #001214, #001f29);
+}
+
+/* -------------------- HEADER -------------------- */
+#header {
+    text-align: center;
+}
+
+
+#title {
+    animation: breatheTitle 2s ease-in-out infinite;
+    margin-bottom: 0.5rem;
+    font-size: 90px;
+
+}
+
+@keyframes breatheTitle {
+    0% {
+        transform: translateX(0) scale(1);
+    }
+
+    50% {
+        transform: translateX(8px) scale(1.02);
+    }
+
+    100% {
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* #border {
+    width: 70%;
+    height: 4px;
+    margin: 0.5rem auto 1.2rem auto;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.25);
+} */
+
+.darker-title {
+    opacity: 0.92;
+}
+
+/* -------------------- FORM -------------------- */
+#form {
+    margin: 2.5rem 0 3rem;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.todo-input {
+    padding: 1.1rem 1.4rem;
+    border: none;
+    outline: none;
+    border-radius: 16px;
+    width: 520px;
+    font-size: 18px;
+}
+
+.todo-btn {
+    padding: 1rem 1.6rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 18px;
+    transition: transform 0.12s ease-in-out;
+    letter-spacing: 0.4px;
+}
+
+.todo-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* -------------------- DATE/TIME -------------------- */
+.datetime-container {
+    margin: 0.75rem 0 1.25rem 0;
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+/* -------------------- TODO LIST -------------------- */
+.todo-list {
+    min-width: 320px;
+    list-style: none;
+}
+
+.todo {
+    margin: 1rem;
+    font-size: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    gap: 10px;
+}
+
+.todo li {
+    flex: 1;
+}
+
+.completed {
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+.check-btn,
+.delete-btn {
+    border: none;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease-in-out;
+}
+
+.check-btn:hover,
+.delete-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   Theme system (scales to many themes)
+   - The app reads theme from: body[data-theme="..."]
+   - Colors come from CSS variables, so you don't duplicate rules
+========================================================= */
+
+:root {
+    --bg1: #575656;
+    --bg2: #062e3f;
+    --text: #ffdfdb;
+
+    --input: #181a1a;
+    --inputText: rgb(247, 226, 223);
+
+    --btnBg: rgb(247, 226, 223);
+    --btnText: #000;
+
+    --todoCard: #1a1b1b;
+    --todoText: #fff;
+}
+
+body {
+    background-image: linear-gradient(100deg, var(--bg1), var(--bg2));
+    color: var(--text);
+    transition: 0.3s linear;
+}
+
+/* Core components now follow variables */
+form input {
+    background-color: var(--input);
+    color: var(--inputText);
+}
+
+button {
+    background-color: var(--btnBg);
+    color: var(--btnText);
+}
+
+.todo {
+    background-color: var(--todoCard);
+    color: var(--todoText);
+}
+
+/* Theme presets */
+body[data-theme="standard"] {
+    --bg1: #bd87e6;
+    --bg2: #4e0172;
+    --text: #f9f9f9;
+
+    --input: #181a1a;
+    --inputText: rgb(245, 202, 249);
+
+    --btnBg: rgb(246, 207, 245);
+    --btnText: #000;
+
+    --todoCard: #1b1a1b;
+    --todoText: #f8c5fa;
+}
+
+body[data-theme="light"] {
+    --bg1: #d4f1ff;
+    --bg2: #ffffff;
+    --text: #1a150e;
+
+    --input: #9cb6d1;
+    --inputText: #1a150e;
+
+    --btnBg: #c8edf7;
+    --btnText: #1a150e;
+
+    --todoCard: #9cb6d1;
+    --todoText: #1a150e;
+}
+
+body[data-theme="darker"] {
+    --bg1: #083c41;
+    --bg2: #2d4750;
+    --text: #ffffff;
+
+    --input: #01394c;
+    --inputText: #ffffff;
+
+    --btnBg: #002837;
+    --btnText: #ffffff;
+
+    --todoCard: #01394c;
+    --todoText: #ffffff;
+}
+
+/* Bonus theme example */
+body[data-theme="sunset"] {
+    --bg1: #2b1055;
+    --bg2: #ff6a00;
+    --text: #ffffff;
+
+    --input: rgba(0, 0, 0, 0.35);
+    --inputText: #ffffff;
+
+    --btnBg: #f6a482e6;
+    --btnText: #0c0c0b;
+
+    --todoCard: rgba(0, 0, 0, 0.35);
+    --todoText: #ffffff;
+}
+
+/* Theme selector preview */
+.sunset-theme {
+    background-image: linear-gradient(100deg, #2b1055, #ff6a00);
+}
